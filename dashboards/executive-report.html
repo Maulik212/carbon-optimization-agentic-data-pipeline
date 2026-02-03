@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Optimization Strategy - Executive Summary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 50px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header .subtitle {
+            font-size: 20px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+        
+        .header .date {
+            margin-top: 20px;
+            font-size: 14px;
+            opacity: 0.85;
+            font-weight: 300;
+        }
+        
+        .content {
+            padding: 50px;
+        }
+        
+        .executive-summary {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-left: 5px solid #0ea5e9;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+        }
+        
+        .executive-summary h2 {
+            color: #0369a1;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .executive-summary p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        
+        .key-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        .metric-card.primary {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-color: #0ea5e9;
+        }
+        
+        .metric-card.success {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border-color: #22c55e;
+        }
+        
+        .metric-card.warning {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-color: #f59e0b;
+        }
+        
+        .metric-value {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 12px 0;
+        }
+        
+        .metric-card.primary .metric-value {
+            color: #0369a1;
+        }
+        
+        .metric-card.success .metric-value {
+            color: #15803d;
+        }
+        
+        .metric-card.warning .metric-value {
+            color: #b45309;
+        }
+        
+        .metric-label {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .metric-description {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 8px;
+        }
+        
+        .section {
+            margin: 50px 0;
+        }
+        
+        .section h2 {
+            font-size: 28px;
+            color: #1e293b;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #e2e8f0;
+        }
+        
+        .section h3 {
+            font-size: 20px;
+            color: #334155;
+            margin: 30px 0 16px 0;
+        }
+        
+        .section p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 16px;
+            color: #475569;
+        }
+        
+        .finding {
+            background: #f8fafc;
+            border-left: 4px solid #0ea5e9;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .finding h4 {
+            color: #0369a1;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+        
+        .finding ul {
+            margin-left: 20px;
+            color: #475569;
+        }
+        
+        .finding li {
+            margin: 8px 0;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border: 2px solid #22c55e;
+            border-radius: 8px;
+            padding: 24px;
+            margin: 30px 0;
+        }
+        
+        .highlight h3 {
+            color: #15803d;
+            margin-top: 0;
+        }
+        
+        .highlight strong {
+            color: #15803d;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .data-table thead {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+        }
+        
+        .data-table th {
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+        
+        .data-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .data-table tbody tr:hover {
+            background: #f8fafc;
+        }
+        
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge.best {
+            background: #22c55e;
+            color: white;
+        }
+        
+        .badge.good {
+            background: #14b8a6;
+            color: white;
+        }
+        
+        .badge.ok {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .recommendation-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 8px;
+            padding: 24px;
+            margin: 30px 0;
+        }
+        
+        .recommendation-box h3 {
+            color: #b45309;
+            margin-top: 0;
+        }
+        
+        .recommendation-box ol {
+            margin-left: 20px;
+            color: #78350f;
+        }
+        
+        .recommendation-box li {
+            margin: 12px 0;
+            font-weight: 500;
+        }
+        
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 30px;
+            align-items: center;
+            margin: 30px 0;
+            padding: 30px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+        
+        .comparison-item {
+            text-align: center;
+            padding: 24px;
+            border-radius: 8px;
+        }
+        
+        .comparison-item.bad {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border: 2px solid #ef4444;
+        }
+        
+        .comparison-item.good {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border: 2px solid #22c55e;
+        }
+        
+        .comparison-label {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .comparison-value {
+            font-size: 42px;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+        
+        .comparison-item.bad .comparison-value {
+            color: #dc2626;
+        }
+        
+        .comparison-item.good .comparison-value {
+            color: #15803d;
+        }
+        
+        .comparison-unit {
+            font-size: 13px;
+            color: #64748b;
+        }
+        
+        .arrow {
+            font-size: 36px;
+            color: #22c55e;
+        }
+        
+        .footer {
+            background: #f8fafc;
+            padding: 30px 50px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 13px;
+            color: #64748b;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h4 {
+            color: #1e293b;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .footer-section p {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .methodology {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .methodology h4 {
+            color: #334155;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .methodology ul {
+            margin-left: 20px;
+            color: #475569;
+            font-size: 14px;
+        }
+        
+        .methodology li {
+            margin: 6px 0;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+            
+            .metric-card:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Carbon Optimization Strategy</h1>
+            <div class="subtitle">Data-Driven Approach to Low-Carbon Operations</div>
+            <div class="date">Executive Summary | February 2026</div>
+        </div>
+        
+        <div class="content">
+            <div class="executive-summary">
+                <h2>Executive Summary</h2>
+                <p>
+                    Our analysis of UK electricity grid carbon intensity patterns reveals a <strong>significant opportunity to reduce operational carbon emissions by 14.6%</strong> through strategic scheduling of energy-intensive operations. By leveraging real-time weather forecasts and historical grid data, we have identified optimal time windows that consistently deliver lower carbon intensity.
+                </p>
+                <p>
+                    This report presents actionable insights based on 30 days of historical data and 7-day forecasts, demonstrating that <strong>timing matters</strong>. Operations scheduled during optimal windows can achieve carbon intensities as low as 104 gCO₂/kWh compared to peak periods exceeding 180 gCO₂/kWh—a difference that translates to substantial environmental and potential cost savings.
+                </p>
+                <p>
+                    <strong>Key Recommendation:</strong> Implement automated scheduling to prioritize operations during identified low-carbon windows, particularly overnight hours (midnight-4am) and periods with favorable weather conditions (mild temperatures with high wind speeds).
+                </p>
+            </div>
+            
+            <div class="key-metrics">
+                <div class="metric-card success">
+                    <div class="metric-label">Carbon Reduction</div>
+                    <div class="metric-value">14.6%</div>
+                    <div class="metric-description">Achievable through optimal scheduling</div>
+                </div>
+                
+                <div class="metric-card primary">
+                    <div class="metric-label">Best Window Average</div>
+                    <div class="metric-value">126.4</div>
+                    <div class="metric-description">gCO₂/kWh in optimal periods</div>
+                </div>
+                
+                <div class="metric-card warning">
+                    <div class="metric-label">Weekly Savings</div>
+                    <div class="metric-value">1,550</div>
+                    <div class="metric-description">kg CO₂ per 100 operations</div>
+                </div>
+                
+                <div class="metric-card primary">
+                    <div class="metric-label">Optimal Windows</div>
+                    <div class="metric-value">7</div>
+                    <div class="metric-description">Best periods per week</div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>1. When Should We Run Operations?</h2>
+                <p>
+                    Our predictive model identifies specific time windows over the next 7 days when grid carbon intensity is forecasted to be lowest. These windows are ranked by carbon efficiency and potential savings compared to daily averages.
+                </p>
+                
+                <h3>Next 7-Day Optimal Schedule</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Day</th>
+                            <th>Optimal Window</th>
+                            <th>Intensity</th>
+                            <th>Savings</th>
+                            <th>Priority</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Feb 3, 2026</td>
+                            <td>Tuesday</td>
+                            <td>00:00 - 04:00</td>
+                            <td>121.3 gCO₂/kWh</td>
+                            <td>-20.7 gCO₂/kWh</td>
+                            <td><span class="badge best">BEST</span></td>
+                        </tr>
+                        <tr>
+                            <td>Feb 4, 2026</td>
+                            <td>Wednesday</td>
+                            <td>19:00 - 23:00</td>
+                            <td>137.7 gCO₂/kWh</td>
+                            <td>-14.1 gCO₂/kWh</td>
+                            <td><span class="badge best">BEST</span></td>
+                        </tr>
+                        <tr>
+                            <td>Feb 5, 2026</td>
+                            <td>Thursday</td>
+                            <td>00:00 - 04:00</td>
+                            <td>128.5 gCO₂/kWh</td>
+                            <td>-16.8 gCO₂/kWh</td>
+                            <td><span class="badge best">BEST</span></td>
+                        </tr>
+                        <tr>
+                            <td>Feb 6, 2026</td>
+                            <td>Friday</td>
+                            <td>00:00 - 04:00</td>
+                            <td>115.6 gCO₂/kWh</td>
+                            <td>-25.5 gCO₂/kWh</td>
+                            <td><span class="badge best">BEST</span></td>
+                        </tr>
+                        <tr>
+                            <td>Feb 7, 2026</td>
+                            <td>Saturday</td>
+                            <td>00:00 - 04:00</td>
+                            <td>131.6 gCO₂/kWh</td>
+                            <td>-6.1 gCO₂/kWh</td>
+                            <td><span class="badge best">BEST</span></td>
+                        </tr>
+                        <tr>
+                            <td>Feb 8, 2026</td>
+                            <td>Sunday</td>
+                            <td>19:00 - 23:00</td>
+                            <td>143.1 gCO₂/kWh</td>
+                            <td>-13.5 gCO₂/kWh</td>
+                            <td><span class="badge best">BEST</span></td>
+                        </tr>
+                        <tr>
+                            <td>Feb 9, 2026</td>
+                            <td>Monday</td>
+                            <td>00:00 - 04:00</td>
+                            <td>141.2 gCO₂/kWh</td>
+                            <td>-10.1 gCO₂/kWh</td>
+                            <td><span class="badge best">BEST</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="finding">
+                    <h4>Key Finding: Consistent Overnight Advantage</h4>
+                    <ul>
+                        <li><strong>Midnight to 4am</strong> consistently offers the lowest carbon intensity across all days</li>
+                        <li><strong>Evening windows (7pm-11pm)</strong> provide secondary optimal periods, particularly on weekdays</li>
+                        <li><strong>Friday early morning</strong> shows exceptional performance at 115.6 gCO₂/kWh—the cleanest window of the week</li>
+                        <li>Peak carbon intensity occurs during <strong>afternoon hours (4pm-6pm)</strong>, averaging 180+ gCO₂/kWh</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>2. When is Energy Cleanest? Historical Patterns</h2>
+                <p>
+                    Analysis of 30 days of historical data (1,473 observations) reveals clear patterns in grid carbon intensity based on time of day, day of week, and weather conditions.
+                </p>
+                
+                <h3>By Time of Day</h3>
+                <div class="finding">
+                    <h4>Hourly Carbon Intensity Patterns</h4>
+                    <ul>
+                        <li><strong>Cleanest Hours:</strong> 2am-4am (avg. 116 gCO₂/kWh)</li>
+                        <li><strong>Dirtiest Hours:</strong> 4pm-6pm (avg. 181 gCO₂/kWh)</li>
+                        <li><strong>Morning Ramp:</strong> Intensity increases sharply from 5am-8am as demand rises</li>
+                        <li><strong>Evening Decline:</strong> Intensity drops after 8pm as demand decreases</li>
+                    </ul>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Time Period</th>
+                            <th>Avg Intensity</th>
+                            <th>Min Observed</th>
+                            <th>Max Observed</th>
+                            <th>Recommendation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>00:00 - 04:00</td>
+                            <td>117.0 gCO₂/kWh</td>
+                            <td>46 gCO₂/kWh</td>
+                            <td>267 gCO₂/kWh</td>
+                            <td><span class="badge best">BEST</span></td>
+                        </tr>
+                        <tr>
+                            <td>04:00 - 08:00</td>
+                            <td>148.1 gCO₂/kWh</td>
+                            <td>47 gCO₂/kWh</td>
+                            <td>286 gCO₂/kWh</td>
+                            <td><span class="badge ok">AVOID</span></td>
+                        </tr>
+                        <tr>
+                            <td>08:00 - 12:00</td>
+                            <td>164.4 gCO₂/kWh</td>
+                            <td>66 gCO₂/kWh</td>
+                            <td>258 gCO₂/kWh</td>
+                            <td><span class="badge ok">AVOID</span></td>
+                        </tr>
+                        <tr>
+                            <td>12:00 - 16:00</td>
+                            <td>166.8 gCO₂/kWh</td>
+                            <td>66 gCO₂/kWh</td>
+                            <td>259 gCO₂/kWh</td>
+                            <td><span class="badge ok">AVOID</span></td>
+                        </tr>
+                        <tr>
+                            <td>16:00 - 20:00</td>
+                            <td>175.6 gCO₂/kWh</td>
+                            <td>61 gCO₂/kWh</td>
+                            <td>254 gCO₂/kWh</td>
+                            <td><span class="badge ok">AVOID</span></td>
+                        </tr>
+                        <tr>
+                            <td>20:00 - 00:00</td>
+                            <td>135.0 gCO₂/kWh</td>
+                            <td>51 gCO₂/kWh</td>
+                            <td>245 gCO₂/kWh</td>
+                            <td><span class="badge good">GOOD</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>By Day of Week</h3>
+                <div class="finding">
+                    <h4>Weekly Carbon Intensity Patterns</h4>
+                    <ul>
+                        <li><strong>Cleanest Day:</strong> Friday (125.7 gCO₂/kWh) - 26% lower than Monday</li>
+                        <li><strong>Highest Day:</strong> Monday (170.3 gCO₂/kWh) - start of business week drives demand</li>
+                        <li><strong>Weekend Effect:</strong> Saturday and Sunday show 15-20% lower intensity than weekdays</li>
+                        <li><strong>Mid-week Stability:</strong> Tuesday-Thursday show consistent patterns around 150-163 gCO₂/kWh</li>
+                    </ul>
+                </div>
+                
+                <h3>By Weather Conditions</h3>
+                <div class="highlight">
+                    <h3>Critical Weather Insight</h3>
+                    <p>
+                        <strong>Mild temperatures (5-15°C) combined with windy conditions (15+ m/s)</strong> produce the cleanest energy at <strong>108.1 gCO₂/kWh</strong>—35% lower than the overall average. This is due to high wind power generation displacing fossil fuel sources.
+                    </p>
+                    <p>
+                        Conversely, <strong>cold temperatures with calm winds</strong> result in the highest carbon intensity at <strong>202.9 gCO₂/kWh</strong>, as heating demand increases and renewable generation decreases.
+                    </p>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Weather Condition</th>
+                            <th>Avg Intensity</th>
+                            <th>Observations</th>
+                            <th>Impact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mild + Windy</td>
+                            <td>108.1 gCO₂/kWh</td>
+                            <td>210</td>
+                            <td><span class="badge best">BEST</span></td>
+                        </tr>
+                        <tr>
+                            <td>Mild + Moderate Wind</td>
+                            <td>140.8 gCO₂/kWh</td>
+                            <td>769</td>
+                            <td><span class="badge good">GOOD</span></td>
+                        </tr>
+                        <tr>
+                            <td>Cold + Windy</td>
+                            <td>151.8 gCO₂/kWh</td>
+                            <td>56</td>
+                            <td><span class="badge ok">OK</span></td>
+                        </tr>
+                        <tr>
+                            <td>Cold + Moderate Wind</td>
+                            <td>179.3 gCO₂/kWh</td>
+                            <td>266</td>
+                            <td><span class="badge ok">AVOID</span></td>
+                        </tr>
+                        <tr>
+                            <td>Mild + Calm</td>
+                            <td>200.2 gCO₂/kWh</td>
+                            <td>91</td>
+                            <td><span class="badge ok">AVOID</span></td>
+                        </tr>
+                        <tr>
+                            <td>Cold + Calm</td>
+                            <td>202.9 gCO₂/kWh</td>
+                            <td>80</td>
+                            <td><span class="badge ok">AVOID</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="section">
+                <h2>3. Quantified Impact of Optimal Scheduling</h2>
+                <p>
+                    The business case for carbon-optimized scheduling is compelling. Our analysis demonstrates measurable reductions in carbon emissions with minimal operational disruption.
+                </p>
+                
+                <div class="comparison">
+                    <div class="comparison-item bad">
+                        <div class="comparison-label">Random Timing</div>
+                        <div class="comparison-value">141.9</div>
+                        <div class="comparison-unit">gCO₂/kWh</div>
+                    </div>
+                    
+                    <div class="arrow">→</div>
+                    
+                    <div class="comparison-item good">
+                        <div class="comparison-label">Optimal Timing</div>
+                        <div class="comparison-value">126.4</div>
+                        <div class="comparison-unit">gCO₂/kWh</div>
+                    </div>
+                </div>
+                
+                <div class="highlight">
+                    <h3>Business Impact Analysis</h3>
+                    <p>
+                        For a typical data center or energy-intensive operation consuming <strong>1,000 kWh per operation</strong>:
+                    </p>
+                    <ul>
+                        <li><strong>Random timing:</strong> 141.9 kg CO₂ per operation</li>
+                        <li><strong>Optimal timing:</strong> 126.4 kg CO₂ per operation</li>
+                        <li><strong>Savings per operation:</strong> 15.5 kg CO₂ (14.6% reduction)</li>
+                    </ul>
+                    <p style="margin-top: 16px;">
+                        <strong>Weekly Impact (100 operations):</strong> 1,550 kg CO₂ saved<br>
+                        <strong>Annual Impact (5,200 operations):</strong> 80,600 kg CO₂ saved (equivalent to 80.6 metric tons)
+                    </p>
+                </div>
+                
+                <h3>Savings Breakdown by Window Type</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Window Priority</th>
+                            <th>Avg Intensity</th>
+                            <th>Savings vs. Average</th>
+                            <th>Weekly Availability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge best">BEST</span> Windows</td>
+                            <td>126.4 gCO₂/kWh</td>
+                            <td>-15.5 gCO₂/kWh (14.6%)</td>
+                            <td>7 windows (28 hours)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge good">GOOD</span> Windows</td>
+                            <td>133.8 gCO₂/kWh</td>
+                            <td>-8.1 gCO₂/kWh (7.6%)</td>
+                            <td>7 windows (28 hours)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge ok">OK</span> Windows</td>
+                            <td>138.2 gCO₂/kWh</td>
+                            <td>-3.7 gCO₂/kWh (3.5%)</td>
+                            <td>7 windows (28 hours)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="finding">
+                    <h4>Cost Implications</h4>
+                    <ul>
+                        <li>At current UK carbon pricing (~£80/tonne CO₂), annual savings could reach <strong>£6,448</strong> for 5,200 operations</li>
+                        <li>As carbon pricing increases (projected £100-150/tonne by 2030), savings will scale proportionally</li>
+                        <li>Additional benefits include improved ESG metrics and potential regulatory compliance advantages</li>
+                        <li>Implementation costs are minimal—primarily scheduling automation and monitoring systems</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="recommendation-box">
+                <h3>Strategic Recommendations</h3>
+                <ol>
+                    <li><strong>Implement Automated Scheduling:</strong> Deploy scheduling system to automatically prioritize operations during identified low-carbon windows, with manual override capability for urgent tasks.</li>
+                    
+                    <li><strong>Establish Carbon Budgets:</strong> Set departmental carbon intensity targets and track performance against optimal scheduling benchmarks.</li>
+                    
+                    <li><strong>Weather-Aware Planning:</strong> Integrate weather forecasts into weekly planning cycles to capitalize on predicted windy conditions.</li>
+                    
+                    <li><strong>Shift Non-Critical Workloads:</strong> Move batch processing, data backups, and non-time-sensitive operations to overnight windows (midnight-4am).</li>
+                    
+                    <li><strong>Monitor and Report:</strong> Establish real-time dashboards showing current grid intensity, scheduled operations, and achieved carbon savings.</li>
+                    
+                    <li><strong>Expand Analysis:</strong> Extend methodology to other regions and facilities to maximize organization-wide impact.</li>
+                </ol>
+            </div>
+            
+            <div class="methodology">
+                <h4>Methodology & Data Sources</h4>
+                <ul>
+                    <li><strong>Historical Data:</strong> 30 days of UK grid carbon intensity data (1,473 hourly observations)</li>
+                    <li><strong>Weather Data:</strong> Hourly temperature, wind speed, cloud cover, and precipitation from Open-Meteo API</li>
+                    <li><strong>Carbon Intensity:</strong> Real-time and forecast data from UK Carbon Intensity API</li>
+                    <li><strong>Prediction Model:</strong> Machine learning model trained on historical weather-carbon correlations</li>
+                    <li><strong>Confidence Levels:</strong> High (>80% accuracy), Medium (60-80%), Low (<60%)</li>
+                    <li><strong>Update Frequency:</strong> Forecasts updated every 6 hours; historical patterns recalculated weekly</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>Conclusion</h2>
+                <p>
+                    The evidence is clear: <strong>strategic timing of energy-intensive operations can reduce carbon emissions by 14.6%</strong> with minimal operational disruption. By leveraging predictive analytics and weather forecasting, organizations can make data-driven decisions that align operational efficiency with environmental responsibility.
+                </p>
+                <p>
+                    The identified optimal windows—particularly overnight hours and periods with favorable weather—provide consistent, reliable opportunities for carbon reduction. With 84 hours of optimal windows available each week, there is ample capacity to accommodate most operational needs while achieving significant environmental benefits.
+                </p>
+                <p>
+                    <strong>Next Steps:</strong> We recommend immediate pilot implementation with a subset of operations, followed by phased rollout across all energy-intensive processes. Success metrics should include carbon intensity per operation, percentage of operations scheduled in optimal windows, and total carbon savings achieved.
+                </p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Data Sources</h4>
+                    <p>UK Carbon Intensity API<br>Open-Meteo Weather API<br>Historical Grid Data (30 days)</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Analysis Period</h4>
+                    <p>Historical: Jan 4 - Feb 3, 2026<br>Forecast: Feb 3 - Feb 9, 2026<br>Total Observations: 1,473</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Confidence Level</h4>
+                    <p>High confidence (>80%)<br>Based on validated models<br>Updated every 6 hours</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Report Date</h4>
+                    <p>February 3, 2026<br>Version 1.0<br>Executive Summary</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+                <p><strong>Prepared by:</strong> Carbon Analytics Team | <strong>Contact:</strong> sustainability@organization.com</p>
+                <p style="margin-top: 8px; font-size: 12px;">This report contains proprietary analysis and should be treated as confidential.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

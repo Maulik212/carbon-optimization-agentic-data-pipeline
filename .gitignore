@@ -1,0 +1,40 @@
++```
++# Python
++__pycache__/
++*.py[cod]
++*$py.class
++*.so
++.Python
++env/
++venv/
++ENV/
++
++# IDEs
++.vscode/
++.idea/
++*.swp
++*.swo
++*~
++
++# OS
++.DS_Store
++Thumbs.db
++
++# Ascend
++.ascend/
++*.ascend
++
++# Data files (don't commit large datasets)
++data/*.csv
++data/*.parquet
++!data/README.md
++
++# Logs
++*.log
++logs/
++
++# Temporary files
++tmp/
++temp/
++*.tmp
++```

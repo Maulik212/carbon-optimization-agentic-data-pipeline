@@ -1,0 +1,6 @@
+flow:
+  name: carbon_weather_analysis
+  description: >-
+    Analyze how weather patterns impact carbon intensity on the UK electricity
+    grid
+  data_plane: {}
